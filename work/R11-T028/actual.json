@@ -1,0 +1,135 @@
+{
+  "commit_ids": {
+    "A": "0a8b9b6e62685ff19f758ec576ae32cd3ddab2de",
+    "B": "569a6fb9ec0b7f0ae70495c457802cb7bacd69d1",
+    "C": "dde90cfceb283be5ebe17c138b148e31281a180b"
+  },
+  "remote_url": "file://<temporary>/remote.git",
+  "prediction": "Before the fix, on topic: `git log --branches --not --remotes` lists exactly B, but `git log @{u}..` fails (exit 128, no upstream configured for branch 'topic') and `git cherry -v` fails (exit 129, no tracked remote branch). After `git branch --set-upstream-to=origin/main topic`, all three commands agree that exactly B is unpushed; A and C appear in none of them.",
+  "before_fix": {
+    "log_branches_not_remotes": {
+      "command": [
+        "git",
+        "log",
+        "--branches",
+        "--not",
+        "--remotes"
+      ],
+      "returncode": 0,
+      "stdout": "569a6fb9ec0b7f0ae70495c457802cb7bacd69d1 B: add beta\n",
+      "stderr": ""
+    },
+    "log_upstream_range": {
+      "command": [
+        "git",
+        "log",
+        "@{u}.."
+      ],
+      "returncode": 128,
+      "stdout": "",
+      "stderr": "fatal: no upstream configured for branch 'topic'\n"
+    },
+    "cherry": {
+      "command": [
+        "git",
+        "cherry",
+        "-v"
+      ],
+      "returncode": 129,
+      "stdout": "",
+      "stderr": "Could not find a tracked remote branch, please specify <upstream> manually.\nusage: git cherry [-v] [<upstream> [<head> [<limit>]]]\n\n    --[no-]abbrev[=<n>]   use <n> digits to display object names\n    -v, --[no-]verbose    be verbose\n\n"
+    }
+  },
+  "fix": {
+    "command": [
+      "git",
+      "branch",
+      "--set-upstream-to=origin/main",
+      "topic"
+    ],
+    "returncode": 0,
+    "stdout": "branch 'topic' set up to track 'origin/main'.\n",
+    "stderr": ""
+  },
+  "after_fix": {
+    "log_branches_not_remotes": {
+      "command": [
+        "git",
+        "log",
+        "--branches",
+        "--not",
+        "--remotes"
+      ],
+      "returncode": 0,
+      "stdout": "569a6fb9ec0b7f0ae70495c457802cb7bacd69d1 B: add beta\n",
+      "stderr": ""
+    },
+    "log_upstream_range": {
+      "command": [
+        "git",
+        "log",
+        "@{u}.."
+      ],
+      "returncode": 0,
+      "stdout": "569a6fb9ec0b7f0ae70495c457802cb7bacd69d1 B: add beta\n",
+      "stderr": ""
+    },
+    "cherry": {
+      "command": [
+        "git",
+        "cherry",
+        "-v"
+      ],
+      "returncode": 0,
+      "stdout": "+ 569a6fb9ec0b7f0ae70495c457802cb7bacd69d1 B: add beta\n",
+      "stderr": ""
+    }
+  },
+  "local_before_listing": {
+    "head": "569a6fb9ec0b7f0ae70495c457802cb7bacd69d1",
+    "head_ref": "refs/heads/topic",
+    "branch_refs": [
+      "refs/heads/main dde90cfceb283be5ebe17c138b148e31281a180b",
+      "refs/heads/topic 569a6fb9ec0b7f0ae70495c457802cb7bacd69d1"
+    ],
+    "remote_tracking_refs": [
+      "refs/remotes/origin/main dde90cfceb283be5ebe17c138b148e31281a180b"
+    ],
+    "index_tree": "f85b72cccab2aab0cfca333f78ab1ff302be5f7b",
+    "staged_files": [],
+    "unstaged_files": [],
+    "status": "",
+    "notes": "alpha\nbeta\n",
+    "todo": null
+  },
+  "local_after_listing": {
+    "head": "569a6fb9ec0b7f0ae70495c457802cb7bacd69d1",
+    "head_ref": "refs/heads/topic",
+    "branch_refs": [
+      "refs/heads/main dde90cfceb283be5ebe17c138b148e31281a180b",
+      "refs/heads/topic 569a6fb9ec0b7f0ae70495c457802cb7bacd69d1"
+    ],
+    "remote_tracking_refs": [
+      "refs/remotes/origin/main dde90cfceb283be5ebe17c138b148e31281a180b"
+    ],
+    "index_tree": "f85b72cccab2aab0cfca333f78ab1ff302be5f7b",
+    "staged_files": [],
+    "unstaged_files": [],
+    "status": "",
+    "notes": "alpha\nbeta\n",
+    "todo": null
+  },
+  "remote_branch_refs_after": [
+    "refs/heads/main dde90cfceb283be5ebe17c138b148e31281a180b"
+  ],
+  "answer": "Before an upstream is set, only `git log --branches --not --remotes` works on topic (it lists exactly B); `git log @{u}..` exits 128 and `git cherry -v` exits 129. After `git branch --set-upstream-to=origin/main topic`, all three commands agree that exactly commit B is unpushed; A and C are listed by none of them, and the listing commands change no local state.",
+  "assertions": {
+    "before_fix_log_branches_not_remotes_lists_exactly_B": true,
+    "before_fix_log_upstream_range_fails_no_upstream": true,
+    "before_fix_cherry_fails_no_tracked_remote_branch": true,
+    "after_fix_all_three_commands_agree_on_exactly_B": true,
+    "after_fix_neither_A_nor_C_listed_as_unpushed": true,
+    "remote_has_main_at_C_and_no_topic_ref": true,
+    "local_HEAD_branches_index_and_worktree_unchanged_by_the_listing_commands": true
+  }
+}

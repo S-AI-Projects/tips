@@ -840,6 +840,34 @@ git log @{u}..
 ```sh
 git cherry -v
 ```
+#### Predict first
+
+The example repository has `main` at commit C, `topic` pointing to commit B, and `origin` a second local bare repository to which only `main` has been pushed (with `git push -u origin main`), so commit B is unpushed and there is no `origin/topic` ref. Before running anything, predict: which of the three commands below will work on `topic`, and which will fail — and why?
+
+```sh
+git log --branches --not --remotes
+git log @{u}..
+git cherry -v
+```
+
+#### The honest answer: the three commands do not agree out of the box
+
+`git log --branches --not --remotes` needs no upstream, so it lists B at once. The two alternatives both need an upstream for the current branch, and `topic` has none — `git log @{u}..` fails with `fatal: no upstream configured for branch 'topic'` (exit 128) and `git cherry -v` fails with `Could not find a tracked remote branch` (exit 129). That is the real behaviour, not a mistake in the setup: `@{u}` means "the upstream of the current branch", and a branch created with `git switch -c topic` has no upstream until one is set. The fix is to point `topic` at the remote main branch:
+
+```sh
+git branch --set-upstream-to=origin/main topic
+```
+
+After that, all three commands agree that exactly B is unpushed (`git cherry -v` marks it with a leading `+`). Commits A and C appear in none of them: A is an ancestor of the pushed `main`, and C is itself pushed.
+
+| Command | Before the fix (on `topic`) | After the fix (on `topic`) |
+| --- | --- | --- |
+| `git log --branches --not --remotes` | lists exactly B | lists exactly B |
+| `git log @{u}..` | fails, exit 128, no upstream configured | lists exactly B |
+| `git cherry -v` | fails, exit 129, no tracked remote branch | `+ B` |
+
+Note the scopes differ: `git log --branches --not --remotes` lists unpushed commits on every local branch, while `@{u}..` and `git cherry -v` compare only the current branch with its upstream — here they happen to agree because B is the only unpushed commit anywhere. Run the check from the project root with `python3 work/R11-T028/check.py`.
+
 
 ### Add everything, but whitespace changes
 ```sh

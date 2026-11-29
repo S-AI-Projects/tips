@@ -1,0 +1,9 @@
+{
+  "before_fix_log_branches_not_remotes_lists_exactly_B": true,
+  "before_fix_log_upstream_range_fails_no_upstream": true,
+  "before_fix_cherry_fails_no_tracked_remote_branch": true,
+  "after_fix_all_three_commands_agree_on_exactly_B": true,
+  "after_fix_neither_A_nor_C_listed_as_unpushed": true,
+  "remote_has_main_at_C_and_no_topic_ref": true,
+  "local_HEAD_branches_index_and_worktree_unchanged_by_the_listing_commands": true
+}

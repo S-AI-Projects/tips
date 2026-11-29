@@ -1,0 +1,23 @@
+{
+  "author": {
+    "name": "Course Student",
+    "email": "student@example.invalid"
+  },
+  "history": {
+    "A": "main creates notes.txt containing alpha\\n",
+    "B": "topic appends beta\\n to notes.txt",
+    "C": "main creates todo.txt containing one\\n"
+  },
+  "current_branch_before_fix": "topic at commit B",
+  "remote": "second local bare repository configured as origin using file:// URL",
+  "setup": [
+    "git push -u origin main (main only; topic's B stays unpushed)"
+  ],
+  "operation": [
+    "git log --branches --not --remotes",
+    "git log @{u}..",
+    "git cherry -v"
+  ],
+  "fix": "git branch --set-upstream-to=origin/main topic",
+  "prediction": "Before the fix, on topic: `git log --branches --not --remotes` lists exactly B, but `git log @{u}..` fails (exit 128, no upstream configured for branch 'topic') and `git cherry -v` fails (exit 129, no tracked remote branch). After `git branch --set-upstream-to=origin/main topic`, all three commands agree that exactly B is unpushed; A and C appear in none of them."
+}
