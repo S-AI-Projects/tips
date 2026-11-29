@@ -319,6 +319,71 @@ git cherry -v master
 ```sh
 git cherry -v master <branch-to-be-merged>
 ```
+#### Predict first
+
+The example repository has `main` checked out at commit C and `topic` pointing to commit B. Commit A created `notes.txt` with `alpha`, commit B appended `beta` to `notes.txt` on `topic`, and commit C added `todo.txt` with `one` on `main`. Before running the command, predict: from `topic`, which commits will be listed, and with which sign? From `main`, will anything be listed at all? What happens to HEAD, branch refs, the index, and working files?
+
+Note on branch names: the tip names the default branch `master`, but this example uses `main` as the default branch, so the command here is `git cherry -v main`. If your default branch is `master`, use `git cherry -v master` instead.
+
+#### Setup
+
+```sh
+git init -b main
+printf 'alpha\n' > notes.txt && git add notes.txt && git commit -m "A: add alpha"
+git switch -c topic
+printf 'beta\n' >> notes.txt && git add notes.txt && git commit -m "B: add beta"
+git switch main
+printf 'one\n' > todo.txt && git add todo.txt && git commit -m "C: add todo"
+```
+
+#### Run it
+
+From `topic`, list the commits in the current branch that are not in `main`:
+
+```sh
+git switch topic
+git cherry -v main
+```
+
+Expected output (the commit id will differ in your repository):
+
+```
++ <commit-B id> B: add beta
+```
+
+The `+` means commit B is not in `main` - its change has not been merged there. A `-` would mean the equivalent change is already upstream. The `-v` flag adds the commit subject after the id; without it, `git cherry main` prints only `+ <commit-B id>`.
+
+From `main`, the same command lists nothing, because every commit in `main` is already in `main`:
+
+```sh
+git switch main
+git cherry -v main
+```
+
+Expected output: no output, exit code 0.
+
+You can also name the branch explicitly instead of switching to it first - run from `main`, this gives the same line as the `topic` run above:
+
+```sh
+git cherry -v main topic
+```
+
+#### Verify the result
+
+`git cherry` only reads history; it changes nothing. HEAD, branch refs, the index, and working-tree contents are the same before and after.
+
+| State | Before | After |
+| --- | --- | --- |
+| `HEAD` on `topic` | `topic` at B | `topic` at B |
+| `HEAD` on `main` | `main` at C | `main` at C |
+| Branches | `main` at C; `topic` at B | unchanged |
+| `git cherry -v main` on `topic` | - | one line: `+ <commit-B id> B: add beta` |
+| `git cherry -v main` on `main` | - | no output |
+| Index | no staged files | unchanged |
+| Working tree | `notes.txt` has `alpha` on `main` (`alpha` and `beta` on `topic`); `todo.txt` has `one`; clean | unchanged |
+
+To repeat this exercise, run it from the project root with `python3 work/R11-T021/check.py`.
+
 
 ### Modify previous commit without modifying the commit message
 ```sh
