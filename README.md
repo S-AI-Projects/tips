@@ -455,6 +455,47 @@ git push -f <remote-name> <branch-name>
 ```sh
 git shortlog
 ```
+#### Predict first
+
+The example repository has `main` checked out at commit C and `topic` pointing to commit B. All three commits share the author `Course Student <student@example.invalid>`. Before running anything, predict: which commits will `git shortlog` show, and will it change HEAD, branch refs, the index, or working files?
+
+```sh
+git shortlog HEAD
+git shortlog --all
+```
+
+`git shortlog` groups commit subjects by author. It only walks the commits you give it: `HEAD` (that is, `main`) reaches A and C, so B — which lives only on `topic` — does not appear. `git shortlog --all` walks every ref, so it shows all three. One thing to know: bare `git shortlog` with no revision reads the log from standard input instead of from HEAD, so with no pipe it waits for input (with empty input it prints nothing); passing `HEAD` makes the command above do what the tip means.
+
+#### Expected output
+
+```
+Course Student (2):
+      A: add alpha
+      C: add todo
+```
+
+With `--all` the group grows to three:
+
+```
+Course Student (3):
+      A: add alpha
+      B: add beta
+      C: add todo
+```
+
+#### Before / after
+
+| State | Before | After |
+| --- | --- | --- |
+| Local `HEAD` | `main` at C | `main` at C |
+| Local branches | `main` at C; `topic` at B | unchanged |
+| Index | no staged files | unchanged |
+| Working tree | `notes.txt` has `alpha`; `todo.txt` has `one`; clean | unchanged |
+| `git shortlog HEAD` output | not yet run | one group, `Course Student (2)`: A, C |
+| `git shortlog --all` output | not yet run | one group, `Course Student (3)`: A, B, C |
+
+`git shortlog` is read-only: it prints a summary and changes no ref, no staged file, and no working file. The check asserts every row of this table — run it from the project root with `python3 work/R11-T022/check.py`.
+
 
 ### Forced push but still ensure you don't overwrite other's work
 ```sh

@@ -1,0 +1,24 @@
+{
+  "author": {
+    "name": "Course Student",
+    "email": "student@example.invalid"
+  },
+  "history": {
+    "A": "main creates notes.txt containing alpha\\n",
+    "B": "topic appends beta\\n to notes.txt",
+    "C": "main creates todo.txt containing one\\n"
+  },
+  "current_branch": "main at commit C",
+  "topic_branch": "topic at commit B",
+  "operation": [
+    "git",
+    "shortlog",
+    "HEAD"
+  ],
+  "operation_all": [
+    "git",
+    "shortlog",
+    "--all"
+  ],
+  "prediction": "git shortlog HEAD groups the commits reachable from main under the single author Course Student: two subjects, A and C. B is on topic and is not reachable from main, so it is absent. git shortlog --all groups all three commits under the same author. The command is read-only: HEAD, branch refs, index, and working tree are unchanged."
+}
