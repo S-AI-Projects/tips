@@ -1,0 +1,71 @@
+{
+  "commit_ids": {
+    "A": "0a8b9b6e62685ff19f758ec576ae32cd3ddab2de",
+    "B": "569a6fb9ec0b7f0ae70495c457802cb7bacd69d1",
+    "C": "dde90cfceb283be5ebe17c138b148e31281a180b"
+  },
+  "short_ids": {
+    "A": "0a8b9b6",
+    "B": "569a6fb",
+    "C": "dde90cf"
+  },
+  "bad_case": {
+    "command": [
+      "git",
+      "log",
+      "--oneline",
+      "--graph",
+      "--all",
+      "--decorate"
+    ],
+    "cwd": "file://<temporary>/outside",
+    "returncode": 128,
+    "stdout": "",
+    "stderr": "fatal: not a git repository (or any parent up to mount point /)\nStopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n",
+    "error_category": "fatal: not a git repository"
+  },
+  "corrected_case": {
+    "command": [
+      "git",
+      "log",
+      "--oneline",
+      "--graph",
+      "--all",
+      "--decorate"
+    ],
+    "cwd": "file://<temporary>/repo",
+    "returncode": 0,
+    "stdout": "* dde90cf (HEAD -> main) C: add todo\n| * 569a6fb (topic) B: add beta\n|/  \n* 0a8b9b6 A: add alpha\n",
+    "stderr": ""
+  },
+  "git_dash_C_correction": {
+    "command": [
+      "git",
+      "-C",
+      "<repo>",
+      "log",
+      "--oneline",
+      "--graph",
+      "--all",
+      "--decorate"
+    ],
+    "cwd": "file://<temporary>/outside",
+    "returncode": 0,
+    "stdout": "* dde90cf (HEAD -> main) C: add todo\n| * 569a6fb (topic) B: add beta\n|/  \n* 0a8b9b6 A: add alpha\n",
+    "stderr": ""
+  },
+  "head_before": "dde90cfceb283be5ebe17c138b148e31281a180b",
+  "head_after": "dde90cfceb283be5ebe17c138b148e31281a180b",
+  "status_before": "",
+  "status_after": "",
+  "answer": "Outside a repository the log command fails with a fatal diagnostic; inside the repository (or via git -C <repo>) it exits 0 and prints the oneline graph for A, B and C, decorated with (HEAD -> main) and (topic). Running log changes no refs, index or working-tree files.",
+  "assertions": {
+    "bad_case_returncode_nonzero": true,
+    "bad_case_stderr_contains_fatal": true,
+    "corrected_case_returncode_zero": true,
+    "corrected_case_lists_all_three_commits": true,
+    "corrected_case_decorates_main_and_topic": true,
+    "git_dash_C_correction_also_succeeds": true,
+    "fixture_refs_and_worktree_unchanged_by_log": true
+  }
+}

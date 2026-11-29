@@ -917,6 +917,53 @@ git blame -C -C -C <file>
 ```sh
 git log --oneline --graph --all --decorate
 ```
+#### Troubleshooting: `fatal: not a git repository`
+
+The example repository has `main` checked out at commit C and `topic` pointing to commit B. Commit A creates `notes.txt` with `alpha`, B (on `topic`) appends `beta`, and C (on `main`) adds `todo.txt` with `one`. `git log` only works inside a repository, so the command fails when the current directory is not one.
+
+Triggering state: run the command from a plain directory outside any repository, for example a fresh empty folder:
+
+```sh
+git log --oneline --graph --all --decorate
+```
+
+Error category: Git exits nonzero (exit code 128 on Git 2.43.0) and prints a `fatal` diagnostic, in the form `fatal: not a git repository ...`. The exact wording varies by Git version, so do not match the diagnostic byte-for-byte; the reliable signals are the nonzero exit and the `fatal` category.
+
+#### The smallest correction
+
+Run the same command inside the repository:
+
+```sh
+cd <repo>
+git log --oneline --graph --all --decorate
+```
+
+Or stay where you are and point Git at the repository:
+
+```sh
+git -C <repo> log --oneline --graph --all --decorate
+```
+
+#### Verify the result
+
+The corrected command exits 0 and prints one graph line per commit, with `--decorate` showing where the branches point (short hashes differ from repo to repo):
+
+```
+* <short-hash> (HEAD -> main) C: add todo
+| * <short-hash> (topic) B: add beta
+|/
+* <short-hash> A: add alpha
+```
+
+| State | Before (outside a repo) | After (inside the repo) |
+| --- | --- | --- |
+| Exit code | nonzero (128 on Git 2.43.0) | 0 |
+| Output | `fatal: not a git repository ...` on stderr | the oneline graph for A, B and C |
+| Branches shown | none | `main` at C, `topic` at B |
+| Refs, index, working tree | unchanged | unchanged (`git log` is read-only) |
+
+To repeat this exercise, build the three-commit fixture above in a temporary repository and run the failing command from a directory outside it first. The check sets this up in temporary local directories. Run it from the project root with `python3 work/R11-T027/check.py`.
+
 
 ### Find commits where a file was deleted
 ```sh
