@@ -1,0 +1,8 @@
+{
+  "bundle_created_and_verified": true,
+  "bundle_heads_are_HEAD_main_and_topic": true,
+  "clone_with_b_topic_checks_out_topic_at_B": true,
+  "plain_clone_checks_out_main_at_C": true,
+  "object_sets_match": true,
+  "source_repo_unchanged": true
+}

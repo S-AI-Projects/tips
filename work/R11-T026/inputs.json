@@ -1,0 +1,29 @@
+{
+  "author": {
+    "name": "Course Student",
+    "email": "student@example.invalid"
+  },
+  "history": {
+    "A": "main creates notes.txt containing alpha\\n",
+    "B": "topic appends beta\\n to notes.txt",
+    "C": "main creates todo.txt containing one\\n"
+  },
+  "branch_at_B": "topic",
+  "current_branch": "main at commit C",
+  "bundle": "git bundle create repo.bundle HEAD main topic",
+  "operation_with_flag": [
+    "git",
+    "clone",
+    "repo.bundle",
+    "withb",
+    "-b",
+    "topic"
+  ],
+  "operation_plain": [
+    "git",
+    "clone",
+    "repo.bundle",
+    "plain"
+  ],
+  "prediction": "The bundle records HEAD (main at C), main at C, and topic at B. Cloning with -b topic checks out topic at B (notes.txt is alpha\\nbeta\\n, no todo.txt). A plain clone checks out the bundle HEAD, main at C (notes.txt is alpha\\n, todo.txt is one\\n). Both clones hold the same objects: A, B, and C."
+}

@@ -1,0 +1,164 @@
+{
+  "commit_ids": {
+    "A": "0a8b9b6e62685ff19f758ec576ae32cd3ddab2de",
+    "B": "569a6fb9ec0b7f0ae70495c457802cb7bacd69d1",
+    "C": "dde90cfceb283be5ebe17c138b148e31281a180b"
+  },
+  "bundle": "repo.bundle",
+  "bundle_create": {
+    "command": [
+      "git",
+      "bundle",
+      "create",
+      "repo.bundle",
+      "HEAD",
+      "main",
+      "topic"
+    ],
+    "command_returncode": 0,
+    "command_stdout": "",
+    "command_stderr": ""
+  },
+  "bundle_verify": {
+    "command": [
+      "git",
+      "bundle",
+      "verify",
+      "repo.bundle"
+    ],
+    "command_returncode": 0,
+    "command_stdout": "The bundle contains these 3 refs:\ndde90cfceb283be5ebe17c138b148e31281a180b HEAD\ndde90cfceb283be5ebe17c138b148e31281a180b refs/heads/main\n569a6fb9ec0b7f0ae70495c457802cb7bacd69d1 refs/heads/topic\nThe bundle records a complete history.\nThe bundle uses this hash algorithm: sha1\n",
+    "command_stderr": "repo.bundle is okay\n"
+  },
+  "bundle_heads": [
+    "dde90cfceb283be5ebe17c138b148e31281a180b HEAD",
+    "dde90cfceb283be5ebe17c138b148e31281a180b refs/heads/main",
+    "569a6fb9ec0b7f0ae70495c457802cb7bacd69d1 refs/heads/topic"
+  ],
+  "clone_with_b_topic": {
+    "command": [
+      "git",
+      "clone",
+      "repo.bundle",
+      "withb",
+      "-b",
+      "topic"
+    ],
+    "command_returncode": 0,
+    "command_stdout": "",
+    "command_stderr": "Cloning into 'withb'...\n",
+    "snapshot": {
+      "head": "569a6fb9ec0b7f0ae70495c457802cb7bacd69d1",
+      "head_ref": "refs/heads/topic",
+      "branch": "topic",
+      "branch_refs": [
+        "refs/heads/topic 569a6fb9ec0b7f0ae70495c457802cb7bacd69d1"
+      ],
+      "remote_refs": [
+        "refs/remotes/origin/HEAD dde90cfceb283be5ebe17c138b148e31281a180b",
+        "refs/remotes/origin/main dde90cfceb283be5ebe17c138b148e31281a180b",
+        "refs/remotes/origin/topic 569a6fb9ec0b7f0ae70495c457802cb7bacd69d1"
+      ],
+      "index_tree": "f85b72cccab2aab0cfca333f78ab1ff302be5f7b",
+      "staged_files": [],
+      "unstaged_files": [],
+      "status": "",
+      "notes": "alpha\nbeta\n",
+      "todo": null,
+      "rev_list_all": [
+        "0a8b9b6e62685ff19f758ec576ae32cd3ddab2de",
+        "569a6fb9ec0b7f0ae70495c457802cb7bacd69d1",
+        "dde90cfceb283be5ebe17c138b148e31281a180b"
+      ],
+      "rev_list_count": "3"
+    }
+  },
+  "clone_plain": {
+    "command": [
+      "git",
+      "clone",
+      "repo.bundle",
+      "plain"
+    ],
+    "command_returncode": 0,
+    "command_stdout": "",
+    "command_stderr": "Cloning into 'plain'...\n",
+    "snapshot": {
+      "head": "dde90cfceb283be5ebe17c138b148e31281a180b",
+      "head_ref": "refs/heads/main",
+      "branch": "main",
+      "branch_refs": [
+        "refs/heads/main dde90cfceb283be5ebe17c138b148e31281a180b"
+      ],
+      "remote_refs": [
+        "refs/remotes/origin/HEAD dde90cfceb283be5ebe17c138b148e31281a180b",
+        "refs/remotes/origin/main dde90cfceb283be5ebe17c138b148e31281a180b",
+        "refs/remotes/origin/topic 569a6fb9ec0b7f0ae70495c457802cb7bacd69d1"
+      ],
+      "index_tree": "77a5d3e4ecc58b05a8062d4a97a03ff689c24731",
+      "staged_files": [],
+      "unstaged_files": [],
+      "status": "",
+      "notes": "alpha\n",
+      "todo": "one\n",
+      "rev_list_all": [
+        "0a8b9b6e62685ff19f758ec576ae32cd3ddab2de",
+        "569a6fb9ec0b7f0ae70495c457802cb7bacd69d1",
+        "dde90cfceb283be5ebe17c138b148e31281a180b"
+      ],
+      "rev_list_count": "3"
+    }
+  },
+  "source_before": {
+    "head": "dde90cfceb283be5ebe17c138b148e31281a180b",
+    "head_ref": "refs/heads/main",
+    "branch": "main",
+    "branch_refs": [
+      "refs/heads/main dde90cfceb283be5ebe17c138b148e31281a180b",
+      "refs/heads/topic 569a6fb9ec0b7f0ae70495c457802cb7bacd69d1"
+    ],
+    "remote_refs": [],
+    "index_tree": "77a5d3e4ecc58b05a8062d4a97a03ff689c24731",
+    "staged_files": [],
+    "unstaged_files": [],
+    "status": "?? repo.bundle",
+    "notes": "alpha\n",
+    "todo": "one\n",
+    "rev_list_all": [
+      "0a8b9b6e62685ff19f758ec576ae32cd3ddab2de",
+      "569a6fb9ec0b7f0ae70495c457802cb7bacd69d1",
+      "dde90cfceb283be5ebe17c138b148e31281a180b"
+    ],
+    "rev_list_count": "3"
+  },
+  "source_after": {
+    "head": "dde90cfceb283be5ebe17c138b148e31281a180b",
+    "head_ref": "refs/heads/main",
+    "branch": "main",
+    "branch_refs": [
+      "refs/heads/main dde90cfceb283be5ebe17c138b148e31281a180b",
+      "refs/heads/topic 569a6fb9ec0b7f0ae70495c457802cb7bacd69d1"
+    ],
+    "remote_refs": [],
+    "index_tree": "77a5d3e4ecc58b05a8062d4a97a03ff689c24731",
+    "staged_files": [],
+    "unstaged_files": [],
+    "status": "?? repo.bundle",
+    "notes": "alpha\n",
+    "todo": "one\n",
+    "rev_list_all": [
+      "0a8b9b6e62685ff19f758ec576ae32cd3ddab2de",
+      "569a6fb9ec0b7f0ae70495c457802cb7bacd69d1",
+      "dde90cfceb283be5ebe17c138b148e31281a180b"
+    ],
+    "rev_list_count": "3"
+  },
+  "assertions": {
+    "bundle_created_and_verified": true,
+    "bundle_heads_are_HEAD_main_and_topic": true,
+    "clone_with_b_topic_checks_out_topic_at_B": true,
+    "plain_clone_checks_out_main_at_C": true,
+    "object_sets_match": true,
+    "source_repo_unchanged": true
+  }
+}
