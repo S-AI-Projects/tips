@@ -1,0 +1,24 @@
+{
+  "author": {
+    "name": "Course Student",
+    "email": "student@example.invalid"
+  },
+  "history": {
+    "A": "main creates notes.txt containing alpha\\n",
+    "B": "topic appends beta\\n to notes.txt",
+    "C": "main creates todo.txt containing one\\n",
+    "D": "main changes line 1 of notes.txt to alpha-main\\n",
+    "E": "topic changes line 1 of notes.txt to alpha-topic\\n"
+  },
+  "branch_at_B": "topic",
+  "current_branch": "topic at commit E",
+  "default_branch": "main at commit D",
+  "operation": [
+    "git",
+    "config",
+    "--global",
+    "rerere.enabled",
+    "1"
+  ],
+  "prediction": "With rerere enabled, the first merge of main into topic conflicts on notes.txt and the resolution is recorded in .git/rr-cache. After git reset --hard to E, merging main again reuses the recorded resolution in the working tree (notes.txt equals the resolution, no markers), but the merge still exits non-zero and notes.txt stays unmerged until git add notes.txt && git commit, which creates a merge commit with parents E and D. The real ~/.gitconfig is untouched."
+}

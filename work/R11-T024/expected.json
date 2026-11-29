@@ -1,0 +1,11 @@
+{
+  "rerere_enabled_in_temp_global_config": true,
+  "first_merge_conflicts_and_records_preimage": true,
+  "resolution_recorded_in_rr_cache": true,
+  "first_merge_commit_parents_are_E_and_D": true,
+  "second_merge_reuses_recorded_resolution": true,
+  "second_merge_still_needs_git_add_and_commit": true,
+  "second_merge_commit_parents_are_E_and_D": true,
+  "main_ref_unchanged_at_D": true,
+  "real_gitconfig_untouched": true
+}

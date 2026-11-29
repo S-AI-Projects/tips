@@ -1175,6 +1175,92 @@ git config --global help.autocorrect 1
 ```sh
 git config --global rerere.enabled 1
 ```
+#### Predict first
+
+The example repository has `topic` checked out at commit E and `main` pointing at commit D. Commit A created `notes.txt` with `alpha`, commit B appended `beta` to `notes.txt` on `topic`, and commit C added `todo.txt` with `one` on `main`. On top of that, commit D on `main` changed line 1 of `notes.txt` to `alpha-main`, while commit E on `topic` changed the same line to `alpha-topic` — so merging `main` into `topic` must conflict on `notes.txt`. Before running the commands, predict: what will the first merge do, where will the resolution be recorded, and what will the second merge do differently — will it commit by itself?
+
+#### Setup
+
+```sh
+git init -b main
+printf 'alpha\n' > notes.txt && git add notes.txt && git commit -m "A: add alpha"
+git switch -c topic
+printf 'beta\n' >> notes.txt && git add notes.txt && git commit -m "B: add beta"
+git switch main
+printf 'one\n' > todo.txt && git add todo.txt && git commit -m "C: add todo"
+printf 'alpha-main\n' > notes.txt && git add notes.txt && git commit -m "D: main edits notes line 1"
+git switch topic
+printf 'alpha-topic\nbeta\n' > notes.txt && git add notes.txt && git commit -m "E: topic edits notes line 1"
+```
+
+#### Run it
+
+Enable rerere (reuse recorded resolution). This is the tip's command — it writes `rerere.enabled` to your global config, so it applies to every repository:
+
+```sh
+git config --global rerere.enabled 1
+```
+
+Check it took: `git config --global --get rerere.enabled` prints `1` (or `true` with `--type=bool`). To enable it for one repository only, use `git config rerere.enabled true` instead.
+
+Now, on `topic`, merge `main`:
+
+```sh
+git switch topic
+git merge main
+```
+
+Expected output (exit code 1 — the merge stops with a conflict):
+
+```
+Auto-merging notes.txt
+CONFLICT (content): Merge conflict in notes.txt
+Automatic merge failed; fix conflicts and then commit the result.
+```
+
+and on stderr: `Recorded preimage for 'notes.txt'`. `git status` shows `UU notes.txt`, and `notes.txt` carries conflict markers (`<<<<<<< HEAD` with `alpha-topic`, `=======`, `alpha-main`, `>>>>>>> main`). The merge also stages `todo.txt` from `main` (`A  todo.txt`), which merged cleanly.
+
+Resolve the conflict by hand and commit the merge:
+
+```sh
+printf 'alpha-resolved\nbeta\n' > notes.txt
+git add notes.txt
+git commit -m "M: merge main into topic (resolved)"
+```
+
+Committing prints `Recorded resolution for 'notes.txt'.` on stderr, and the resolution is stored under `.git/rr-cache/<id>/postimage` (next to the `preimage` recorded at the conflict). The merge commit has two parents: E (`topic`) and D (`main`).
+
+Now throw the merge away and do it again — this is where rerere pays off:
+
+```sh
+git reset --hard <commit-E id>
+git merge main
+```
+
+Expected output: the same `CONFLICT (content)` lines on stdout, but on stderr Git now says `Resolved 'notes.txt' using previous resolution.` — `notes.txt` already contains the recorded resolution (`alpha-resolved` followed by `beta`), with no conflict markers.
+
+Honest catch: the merge still exits 1 and `notes.txt` is still unmerged (`UU notes.txt`; `git ls-files -u` lists it). Rerere fills in the file content; it does not stage it or commit the merge for you. Finish it yourself:
+
+```sh
+git add notes.txt
+git commit -m "M2: merge main into topic (rerere reuse)"
+```
+
+That creates a merge commit with the same two parents, E and D, and the working tree is clean.
+
+#### Verify the result
+
+| State | Before | After |
+| --- | --- | --- |
+| `main` | at D | at D (unchanged — the merge goes into `topic`) |
+| `topic` | at E | at the second merge commit, parents E and D |
+| `.git/rr-cache` | does not exist | one entry with `preimage` and `postimage` holding the resolution |
+| First `git merge main` | - | exit 1, `CONFLICT` in `notes.txt`, `Recorded preimage for 'notes.txt'` |
+| `notes.txt` after the first merge | `alpha-topic` + `beta` | conflict markers, then `alpha-resolved` + `beta` after the manual resolution |
+| Second `git merge main` (after `git reset --hard <E>`) | - | exit 1, `Resolved 'notes.txt' using previous resolution.`, `notes.txt` already equals the resolution with no markers — but still `UU` until `git add notes.txt && git commit` |
+
+To repeat this exercise, run it from the project root with `python3 work/R11-T024/check.py`. The check runs the `git config --global` anchor against a temporary global config file (and a temporary HOME), so the real `~/.gitconfig` is never touched; it also asserts the real `~/.gitconfig` is unchanged.
+
 
 ### Remove entry in the global config.
 ```sh
