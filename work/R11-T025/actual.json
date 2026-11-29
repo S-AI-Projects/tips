@@ -1,0 +1,170 @@
+{
+  "commit_ids": {
+    "A": "0a8b9b6e62685ff19f758ec576ae32cd3ddab2de",
+    "B": "500b22a1344ff6c030aa234861360466f822d3da",
+    "C": "23b184ca79157df1e08401725b141831b5107431"
+  },
+  "expected_b_log_line": "500b22a B: add beta",
+  "expected_a_log_line": "0a8b9b6 A: add alpha",
+  "expected_first_bad_line": "500b22a1344ff6c030aa234861360466f822d3da is the first bad commit",
+  "bisect": {
+    "test_script": "#!/bin/sh\n# Good = notes.txt has no \"beta\"; bad = \"beta\" is present (introduced by B).\nif grep -q beta notes.txt; then exit 1; else exit 0; fi\n",
+    "midpoint_checked_out_was_B": true,
+    "run_returncode": 0,
+    "run_stdout": "running 'file://<temporary>/test-bisect.sh'\n500b22a1344ff6c030aa234861360466f822d3da is the first bad commit\ncommit 500b22a1344ff6c030aa234861360466f822d3da\nAuthor: Course Student <student@example.invalid>\nDate:   Mon Jan 1 00:00:00 2001 +0000\n\n    B: add beta\n\n notes.txt           | 1 +\n release notes.txt   | 1 +\n sample data/one.txt | 1 +\n 3 files changed, 3 insertions(+)\n create mode 100644 release notes.txt\n create mode 100644 sample data/one.txt\nbisect found first bad commit\n",
+    "run_stderr": "",
+    "snapshot_before_bisect": {
+      "head": "23b184ca79157df1e08401725b141831b5107431",
+      "head_ref": "refs/heads/main",
+      "branch_refs": [
+        "refs/heads/main 23b184ca79157df1e08401725b141831b5107431",
+        "refs/heads/topic 500b22a1344ff6c030aa234861360466f822d3da"
+      ],
+      "index_tree": "1c2aad18c91c279cb58356233d1344195a020d46",
+      "staged_files": [],
+      "unstaged_files": [],
+      "status": "",
+      "notes": "alpha\nbeta\n",
+      "release_notes": "release notes\n",
+      "sample_one": "sample\n",
+      "todo": "one\n"
+    },
+    "snapshot_after_reset": {
+      "head": "23b184ca79157df1e08401725b141831b5107431",
+      "head_ref": "refs/heads/main",
+      "branch_refs": [
+        "refs/heads/main 23b184ca79157df1e08401725b141831b5107431",
+        "refs/heads/topic 500b22a1344ff6c030aa234861360466f822d3da"
+      ],
+      "index_tree": "1c2aad18c91c279cb58356233d1344195a020d46",
+      "staged_files": [],
+      "unstaged_files": [],
+      "status": "",
+      "notes": "alpha\nbeta\n",
+      "release_notes": "release notes\n",
+      "sample_one": "sample\n",
+      "todo": "one\n"
+    },
+    "bisect_start_removed_after_reset": true
+  },
+  "quoting_at_A": {
+    "release_notes_without_dashdash": {
+      "command": [
+        "git",
+        "log",
+        "--oneline",
+        "--all",
+        "release notes.txt"
+      ],
+      "command_returncode": 128,
+      "command_stdout": "",
+      "command_stderr": "fatal: ambiguous argument 'release notes.txt': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'\n"
+    },
+    "release_notes_with_dashdash": {
+      "command": [
+        "git",
+        "log",
+        "--oneline",
+        "--all",
+        "--",
+        "release notes.txt"
+      ],
+      "command_returncode": 0,
+      "command_stdout": "500b22a B: add beta\n",
+      "command_stderr": ""
+    },
+    "sample_data_without_dashdash": {
+      "command": [
+        "git",
+        "log",
+        "--oneline",
+        "--all",
+        "sample data"
+      ],
+      "command_returncode": 128,
+      "command_stdout": "",
+      "command_stderr": "fatal: ambiguous argument 'sample data': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'\n"
+    },
+    "sample_data_with_dashdash": {
+      "command": [
+        "git",
+        "log",
+        "--oneline",
+        "--all",
+        "--",
+        "sample data"
+      ],
+      "command_returncode": 0,
+      "command_stdout": "500b22a B: add beta\n",
+      "command_stderr": ""
+    }
+  },
+  "quoting_at_C": {
+    "unquoted_split_form": {
+      "command": [
+        "git",
+        "log",
+        "--oneline",
+        "--all",
+        "--",
+        "release",
+        "notes.txt"
+      ],
+      "command_returncode": 0,
+      "command_stdout": "500b22a B: add beta\n0a8b9b6 A: add alpha\n",
+      "command_stderr": ""
+    },
+    "quoted_form": {
+      "command": [
+        "git",
+        "log",
+        "--oneline",
+        "--all",
+        "--",
+        "release notes.txt"
+      ],
+      "command_returncode": 0,
+      "command_stdout": "500b22a B: add beta\n",
+      "command_stderr": ""
+    },
+    "sample_data_quoted": {
+      "command": [
+        "git",
+        "log",
+        "--oneline",
+        "--all",
+        "--",
+        "sample data"
+      ],
+      "command_returncode": 0,
+      "command_stdout": "500b22a B: add beta\n",
+      "command_stderr": ""
+    }
+  },
+  "final_snapshot_on_main": {
+    "head": "23b184ca79157df1e08401725b141831b5107431",
+    "head_ref": "refs/heads/main",
+    "branch_refs": [
+      "refs/heads/main 23b184ca79157df1e08401725b141831b5107431",
+      "refs/heads/topic 500b22a1344ff6c030aa234861360466f822d3da"
+    ],
+    "index_tree": "1c2aad18c91c279cb58356233d1344195a020d46",
+    "staged_files": [],
+    "unstaged_files": [],
+    "status": "",
+    "notes": "alpha\nbeta\n",
+    "release_notes": "release notes\n",
+    "sample_one": "sample\n",
+    "todo": "one\n"
+  },
+  "assertions": {
+    "bisect_run_identifies_B_as_first_bad_commit": true,
+    "bisect_run_exit_code": 0,
+    "bisect_reset_restores_main_at_C_clean": true,
+    "quoting_without_dashdash_fails_128": true,
+    "quoting_with_dashdash_lists_only_B": true,
+    "unquoted_split_form_at_C_lists_A_and_B": true,
+    "quoted_form_at_C_lists_only_B": true,
+    "branch_refs": true
+  }
+}

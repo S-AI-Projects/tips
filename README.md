@@ -413,6 +413,51 @@ git bisect good                     # Say current state is good
 git bisect reset                    # Finish search 
 
 ```
+Setup (temporary repository, branch `main`, author Course Student <student@example.invalid>):
+
+- A creates `notes.txt` with `alpha`.
+- B appends `beta` to `notes.txt` and adds `release notes.txt` and `sample data/one.txt`.
+- C adds `todo.txt` with `one`.
+- Branch `topic` is created at B (`git branch topic`).
+
+Note on the shape of history: `git bisect` needs the bad and good points on one line of history. If B were committed on `topic` and C on `main` from A, B would not be an ancestor of C, so `git bisect bad=C good=A` could never return B. The example therefore uses a linear `main` (A → B → C) with `topic` branched at B; all file contents are the same as the divergent fixture.
+
+Find the guilty commit:
+
+```sh
+git bisect start
+git bisect bad            # HEAD is C, the known-bad commit
+git bisect good <A>       # A is the known-good commit; the tip's `v2.6.13-rc2` is a tag naming a known-good release, used the same way
+```
+
+`git bisect` checks out the commit halfway between the good and bad points — here, B. Test the checked-out commit with a script that exits 0 when the commit is good and non-zero when it is bad:
+
+```sh
+#!/bin/sh
+# Good = notes.txt has no "beta"; bad = "beta" is present (introduced by B).
+if grep -q beta notes.txt; then exit 1; else exit 0; fi
+```
+
+```sh
+git bisect run ./test-bisect.sh
+```
+
+Expected output:
+
+```
+<B> is the first bad commit
+```
+
+`git bisect run` exits 0 and prints `<B> is the first bad commit`, where `<B>` is B's commit ID. Finish with `git bisect reset`, which returns HEAD to `main` at C.
+
+Paths with spaces: quote them, and use `--` where a name could be read as a revision:
+
+- At A, where the spaced files do not exist yet, `git log --oneline --all "release notes.txt"` (no `--`) fails with exit code 128: `fatal: ambiguous argument 'release notes.txt': unknown revision or path not in the working tree.` Git cannot tell the spaced name is a path. With `--`, `git log --oneline --all -- "release notes.txt"` exits 0 and lists only B. The same holds for `"sample data"`.
+- At C, the unquoted, shell-split form `git log --oneline --all -- release notes.txt` treats `release` and `notes.txt` as two separate paths, so it lists A and B (both touched `notes.txt`); the quoted form `git log --oneline --all -- "release notes.txt"` lists only B.
+
+Rule: quote a path that contains spaces, and put `--` before paths whenever a name could be mistaken for a revision or a tag.
+
+
 
 ### Bypass pre-commit and commit-msg githooks
 ```sh

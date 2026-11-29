@@ -1,0 +1,86 @@
+{
+  "author": {
+    "name": "Course Student",
+    "email": "student@example.invalid"
+  },
+  "history": {
+    "A": "main creates notes.txt containing alpha\\n",
+    "B": "main appends beta\\n to notes.txt and adds \"release notes.txt\" and \"sample data/one.txt\"",
+    "C": "main creates todo.txt containing one\\n"
+  },
+  "branch_at_B": "topic",
+  "current_branch": "main at commit C",
+  "fixture_shape": "LINEAR main A -> B -> C with topic branched at B. The divergent fixture (B on topic, C on main from A) cannot work for bisect: B is not an ancestor of C, so bisect bad=C good=A could never return B. All file contents are identical to the standard fixture.",
+  "operation": [
+    [
+      "git",
+      "bisect",
+      "start"
+    ],
+    [
+      "git",
+      "bisect",
+      "bad"
+    ],
+    [
+      "git",
+      "bisect",
+      "good",
+      "<A>"
+    ],
+    [
+      "git",
+      "bisect",
+      "run",
+      "./test-bisect.sh"
+    ],
+    [
+      "git",
+      "bisect",
+      "reset"
+    ]
+  ],
+  "bisect_test_script": "#!/bin/sh\n# Good = notes.txt has no \"beta\"; bad = \"beta\" is present (introduced by B).\nif grep -q beta notes.txt; then exit 1; else exit 0; fi\n",
+  "quoting_operations": [
+    [
+      "git",
+      "log",
+      "--oneline",
+      "--all",
+      "release notes.txt"
+    ],
+    [
+      "git",
+      "log",
+      "--oneline",
+      "--all",
+      "--",
+      "release notes.txt"
+    ],
+    [
+      "git",
+      "log",
+      "--oneline",
+      "--all",
+      "sample data"
+    ],
+    [
+      "git",
+      "log",
+      "--oneline",
+      "--all",
+      "--",
+      "sample data"
+    ],
+    [
+      "git",
+      "log",
+      "--oneline",
+      "--all",
+      "--",
+      "release",
+      "notes.txt"
+    ]
+  ],
+  "prediction": "git bisect run identifies B as the first bad commit (exit 0). At A, where the spaced files do not exist yet, git log without -- fails with exit 128 (ambiguous argument); with -- it lists only B. At C, the unquoted shell-split form lists A and B, while the quoted form lists only B."
+}
