@@ -333,6 +333,42 @@ git fetch -p
 ```sh
 git remote prune origin
 ```
+**Worked exercise — predict, then verify.** `git fetch -p` does not touch your branches or your files. It only deletes *remote-tracking refs* — the local `origin/...` bookmarks — for branches that no longer exist on the remote. The changed object here is one ref: `refs/remotes/origin/topic`.
+
+**Setup (temporary repos only).** Make a repo on branch `main` with three commits: A creates `notes.txt` with `alpha`, B appends `beta` (create branch `topic` at B), C adds `todo.txt` with `one` on `main`. Add a second local bare repository as the remote over a `file://` URL and push both branches:
+
+```sh
+git remote add origin file://<path-to-bare-remote>
+git push origin main topic
+```
+
+Then delete `topic` on the remote side only. Do it from a second clone, the way another user deleting the branch would — deleting it from your own clone with `git push origin :topic` also deletes your own `origin/topic` tracking ref, so there would be no stale ref left to prune:
+
+```sh
+git clone file://<path-to-bare-remote> other
+cd other
+git push origin :topic
+```
+
+**Predict first.** The remote no longer has `topic` (`git ls-remote --heads origin` proves it), but your first clone still lists a stale `origin/topic` — check with `git branch -r` or `git show-ref --verify refs/remotes/origin/topic`. Predict: pruning will delete exactly that one stale ref, and nothing else — your local `topic` branch will still point at B, `main` will still point at C, and HEAD, the index and the worktree will be untouched.
+
+**Run it** (back in your first clone):
+
+```sh
+git fetch -p
+```
+
+Expected output (the `- [deleted]` line is the prune doing its work):
+
+```sh
+From file://<path-to-bare-remote>
+ - [deleted]         (none)     -> origin/topic
+```
+
+`git remote prune origin` is the equivalent command — it prunes without fetching, and after `git fetch -p` it is a no-op because there is nothing left to prune.
+
+**Answer — what changed and what did not.** Only `refs/remotes/origin/topic` was deleted. `git branch -r` no longer shows `origin/topic`, while `git branch` still shows your local `topic` at B and `main` at C, `git status` is clean, and `notes.txt` on `main` still reads `alpha` (the `beta` line lives on the local `topic` branch only). Pruning never deletes a local branch or any commit: if you still need the work, the local `topic` branch is untouched, and if you do not, delete it yourself with `git branch -d topic`. The check in `work/R11-T030/check.py` asserts all of this against real Git state.
+
 
 ### Retrieve the commit hash of the initial revision.
 ```sh

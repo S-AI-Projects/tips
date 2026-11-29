@@ -1,0 +1,22 @@
+{
+  "fixture": {
+    "author": "Course Student <student@example.invalid>",
+    "dates": "2001-01-01T00:00:00+00:00",
+    "branch": "main",
+    "commits": {
+      "A": "notes.txt created with 'alpha\\n'",
+      "B": "branch topic created at B; notes.txt appends 'beta\\n'",
+      "C": "on main; todo.txt added with 'one\\n'"
+    },
+    "remote": "file://<temporary>/remote.git (local bare repository)",
+    "setup": [
+      "git push origin main topic",
+      "from a second clone: git push origin :topic  (deletes topic on the remote only; this clone's origin/topic tracking ref goes stale)"
+    ]
+  },
+  "operation": [
+    "git fetch -p",
+    "git remote prune origin"
+  ],
+  "prediction": "git fetch -p will delete the stale remote-tracking ref refs/remotes/origin/topic (the only object it changes) and leave the local topic branch at B (its notes.txt still alpha + beta), main at C, HEAD on main, and the index/worktree untouched (notes.txt on main is alpha only). git remote prune origin is the equivalent operation."
+}

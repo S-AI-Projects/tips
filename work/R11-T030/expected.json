@@ -1,0 +1,15 @@
+{
+  "refs/remotes/origin/topic": "absent",
+  "refs/remotes/origin/main": "ca544a4b0b908d6b3237deb886954351ad8aef8e",
+  "refs/heads/topic": "e8e32ee1d49901d1735a9f7c46c54744439d3e3e",
+  "refs/heads/main": "ca544a4b0b908d6b3237deb886954351ad8aef8e",
+  "HEAD": "refs/heads/main",
+  "status_porcelain": "",
+  "files": {
+    "notes.txt": "alpha\n",
+    "todo.txt": "one\n",
+    "topic:notes.txt": "alpha\nbeta\n"
+  },
+  "fetch_prune_returncode": 0,
+  "remote_prune_returncode": 0
+}
