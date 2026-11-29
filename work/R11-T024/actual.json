@@ -1,0 +1,78 @@
+{
+  "commit_ids": {
+    "A": "0a8b9b6e62685ff19f758ec576ae32cd3ddab2de",
+    "B": "569a6fb9ec0b7f0ae70495c457802cb7bacd69d1",
+    "C": "dde90cfceb283be5ebe17c138b148e31281a180b",
+    "D": "a86f860f9b3c15048a238191ead92318f849c7cf",
+    "E": "8386e855fbaad5999e93a6822982f7ff030b3878"
+  },
+  "merge_commit_first": "bc2e43c49d87280c064d72bbf008be77bd598457",
+  "merge_commit_second": "6e9d010c60db0160afba106617bb665b0a5f70a2",
+  "resolution": "alpha-resolved\nbeta\n",
+  "temp_global_config": "[rerere]\n\tenabled = 1\n",
+  "rerere_enabled_bool": "true",
+  "real_gitconfig_before": null,
+  "real_gitconfig_after": null,
+  "rr_cache_before_first_merge": [],
+  "rr_cache_after_resolution": [
+    ".git/rr-cache/ec9da9d6db085e1159d73785470e0364b8987458/postimage",
+    ".git/rr-cache/ec9da9d6db085e1159d73785470e0364b8987458/preimage"
+  ],
+  "recorded_postimage": "alpha-resolved\nbeta\n",
+  "first_merge": {
+    "command": [
+      "git",
+      "merge",
+      "main"
+    ],
+    "command_returncode": 1,
+    "command_stdout": "Auto-merging notes.txt\nCONFLICT (content): Merge conflict in notes.txt\nAutomatic merge failed; fix conflicts and then commit the result.\n",
+    "command_stderr": "Recorded preimage for 'notes.txt'\n",
+    "notes_txt": "<<<<<<< HEAD\nalpha-topic\nbeta\n=======\nalpha-main\n>>>>>>> main\n",
+    "status": "UU notes.txt\nA  todo.txt"
+  },
+  "resolve_commit": {
+    "command_returncode": 0,
+    "command_stdout": "[topic bc2e43c] M: merge main into topic (resolved)\n",
+    "command_stderr": "Recorded resolution for 'notes.txt'.\n",
+    "merge_commit_parents": [
+      "8386e855fbaad5999e93a6822982f7ff030b3878",
+      "a86f860f9b3c15048a238191ead92318f849c7cf"
+    ]
+  },
+  "second_merge": {
+    "command": [
+      "git",
+      "merge",
+      "main"
+    ],
+    "command_returncode": 1,
+    "command_stdout": "Auto-merging notes.txt\nCONFLICT (content): Merge conflict in notes.txt\nAutomatic merge failed; fix conflicts and then commit the result.\n",
+    "command_stderr": "Resolved 'notes.txt' using previous resolution.\n",
+    "notes_txt": "alpha-resolved\nbeta\n",
+    "status": "UU notes.txt\nA  todo.txt",
+    "unmerged_paths": [
+      "100644 4a58007052a65fbc2fc3f910f2855f45a4058e74 1\tnotes.txt",
+      "100644 b4361e71332f4ee386d82470c419635e503cd956 2\tnotes.txt",
+      "100644 23d1dded6eef47c63d45e223897dfa65c18b9c71 3\tnotes.txt"
+    ]
+  },
+  "second_merge_commit": {
+    "merge_commit_parents": [
+      "8386e855fbaad5999e93a6822982f7ff030b3878",
+      "a86f860f9b3c15048a238191ead92318f849c7cf"
+    ],
+    "status_after_commit": ""
+  },
+  "assertions": {
+    "rerere_enabled_in_temp_global_config": true,
+    "first_merge_conflicts_and_records_preimage": true,
+    "resolution_recorded_in_rr_cache": true,
+    "first_merge_commit_parents_are_E_and_D": true,
+    "second_merge_reuses_recorded_resolution": true,
+    "second_merge_still_needs_git_add_and_commit": true,
+    "second_merge_commit_parents_are_E_and_D": true,
+    "main_ref_unchanged_at_D": true,
+    "real_gitconfig_untouched": true
+  }
+}
