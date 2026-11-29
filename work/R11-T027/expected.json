@@ -1,0 +1,9 @@
+{
+  "bad_case_returncode_nonzero": true,
+  "bad_case_stderr_contains_fatal": true,
+  "corrected_case_returncode_zero": true,
+  "corrected_case_lists_all_three_commits": true,
+  "corrected_case_decorates_main_and_topic": true,
+  "git_dash_C_correction_also_succeeds": true,
+  "fixture_refs_and_worktree_unchanged_by_log": true
+}

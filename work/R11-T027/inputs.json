@@ -1,0 +1,46 @@
+{
+  "author": {
+    "name": "Course Student",
+    "email": "student@example.invalid"
+  },
+  "history": {
+    "A": "main creates notes.txt containing alpha\\n",
+    "B": "topic appends beta\\n to notes.txt",
+    "C": "main creates todo.txt containing one\\n"
+  },
+  "current_branch": "main at commit C",
+  "bad_case": {
+    "triggering_state": "current directory is a plain directory outside any repository",
+    "operation": [
+      "git",
+      "log",
+      "--oneline",
+      "--graph",
+      "--all",
+      "--decorate"
+    ],
+    "prediction": "Git exits nonzero with a fatal diagnostic (exact wording varies by Git version)."
+  },
+  "corrected_case": {
+    "operation": [
+      "git",
+      "log",
+      "--oneline",
+      "--graph",
+      "--all",
+      "--decorate"
+    ],
+    "run_inside": "the repository working tree",
+    "alternative": [
+      "git",
+      "-C",
+      "<repo>",
+      "log",
+      "--oneline",
+      "--graph",
+      "--all",
+      "--decorate"
+    ],
+    "prediction": "Exit 0; one graph line per commit (A, B, C) with short hashes and subjects, and --decorate shows (HEAD -> main) and (topic)."
+  }
+}
