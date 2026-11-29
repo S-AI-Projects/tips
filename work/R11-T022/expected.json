@@ -1,0 +1,21 @@
+{
+  "shortlog_head_groups": {
+    "Course Student": [
+      "A: add alpha",
+      "C: add todo"
+    ]
+  },
+  "shortlog_head_excludes_B": true,
+  "shortlog_all_groups": {
+    "Course Student": [
+      "A: add alpha",
+      "B: add beta",
+      "C: add todo"
+    ]
+  },
+  "shortlog_count_head": {
+    "Course Student": 2
+  },
+  "bare_shortlog_reads_stdin": true,
+  "refs_index_worktree_unchanged": true
+}

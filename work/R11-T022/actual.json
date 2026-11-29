@@ -1,0 +1,79 @@
+{
+  "commit_ids": {
+    "A": "0a8b9b6e62685ff19f758ec576ae32cd3ddab2de",
+    "B": "569a6fb9ec0b7f0ae70495c457802cb7bacd69d1",
+    "C": "dde90cfceb283be5ebe17c138b148e31281a180b"
+  },
+  "command": [
+    "git",
+    "shortlog",
+    "HEAD"
+  ],
+  "command_returncode": 0,
+  "command_stdout": "Course Student (2):\n      A: add alpha\n      C: add todo\n\n",
+  "command_stderr": "",
+  "command_all": [
+    "git",
+    "shortlog",
+    "--all"
+  ],
+  "command_all_returncode": 0,
+  "command_all_stdout": "Course Student (3):\n      A: add alpha\n      B: add beta\n      C: add todo\n\n",
+  "command_all_stderr": "",
+  "command_count": [
+    "git",
+    "shortlog",
+    "-s",
+    "HEAD"
+  ],
+  "command_count_returncode": 0,
+  "command_count_stdout": "     2\tCourse Student\n",
+  "command_count_stderr": "",
+  "bare_command": [
+    "git",
+    "shortlog"
+  ],
+  "bare_command_stdin": "empty (DEVNULL)",
+  "bare_command_returncode": 0,
+  "bare_command_stdout": "",
+  "bare_command_stderr": "",
+  "local_before": {
+    "head": "dde90cfceb283be5ebe17c138b148e31281a180b",
+    "head_ref": "refs/heads/main",
+    "branch_refs": [
+      "refs/heads/main dde90cfceb283be5ebe17c138b148e31281a180b",
+      "refs/heads/topic 569a6fb9ec0b7f0ae70495c457802cb7bacd69d1"
+    ],
+    "index_tree": "77a5d3e4ecc58b05a8062d4a97a03ff689c24731",
+    "staged_files": [],
+    "unstaged_files": [],
+    "status": "",
+    "notes": "alpha\n",
+    "todo": "one\n"
+  },
+  "local_after": {
+    "head": "dde90cfceb283be5ebe17c138b148e31281a180b",
+    "head_ref": "refs/heads/main",
+    "branch_refs": [
+      "refs/heads/main dde90cfceb283be5ebe17c138b148e31281a180b",
+      "refs/heads/topic 569a6fb9ec0b7f0ae70495c457802cb7bacd69d1"
+    ],
+    "index_tree": "77a5d3e4ecc58b05a8062d4a97a03ff689c24731",
+    "staged_files": [],
+    "unstaged_files": [],
+    "status": "",
+    "notes": "alpha\n",
+    "todo": "one\n"
+  },
+  "changed_object": "none: git shortlog is read-only",
+  "answer": "git shortlog HEAD shows one author group, Course Student (2), with A and C; B is absent because it is only on topic. git shortlog --all shows the same author with all three subjects. HEAD, branch refs, index, and working tree are identical before and after.",
+  "assertions": {
+    "fixture_refs_correct": true,
+    "shortlog_head_groups_A_and_C_under_one_author": true,
+    "shortlog_head_excludes_B": true,
+    "shortlog_all_groups_A_B_and_C_under_one_author": true,
+    "shortlog_count_head_is_2_for_the_author": true,
+    "bare_shortlog_reads_stdin_and_prints_nothing_for_empty_stdin": true,
+    "refs_index_and_worktree_unchanged": true
+  }
+}
