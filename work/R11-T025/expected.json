@@ -1,0 +1,10 @@
+{
+  "bisect_run_identifies_B_as_first_bad_commit": true,
+  "bisect_run_exit_code": 0,
+  "bisect_reset_restores_main_at_C_clean": true,
+  "quoting_without_dashdash_fails_128": true,
+  "quoting_with_dashdash_lists_only_B": true,
+  "unquoted_split_form_at_C_lists_A_and_B": true,
+  "quoted_form_at_C_lists_only_B": true,
+  "branch_refs": "main at C, topic at B"
+}
