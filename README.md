@@ -1257,6 +1257,72 @@ git config rerere.enabled true
 ```sh
 git config --global init.defaultBranch main
 ```
+#### Predict first
+
+The example repository has `main` checked out at commit C and `topic` pointing to commit B. This setting does not touch that repository at all: it only decides the branch name `git init` gives to a repository created afterwards. Before running the command, predict: what branch will a fresh `git init` create, and will `main`, `topic`, HEAD, the index, or the working tree of the example repository change?
+
+```sh
+git config --global init.defaultBranch main
+```
+
+#### Verify the result
+
+The value is stored in your global config file (`~/.gitconfig`, under `[init]`). Check it and prove it with a fresh repository:
+
+```sh
+git config --global --get init.defaultBranch
+# main
+git init fresh-repo
+# HEAD in fresh-repo points to main
+```
+
+| State | Before | After |
+| --- | --- | --- |
+| Global `init.defaultBranch` | unset (new repos default to `master`) | `main` |
+| Fresh `git init` HEAD | `master` | `main` |
+| Example repo `HEAD` | `main` at C | `main` at C |
+| Example repo branches | `main` at C; `topic` at B | unchanged |
+| Index | no staged files | unchanged |
+| Working tree | `notes.txt` has `alpha`; `todo.txt` has `one`; clean | unchanged |
+
+Setting the default only affects repositories created after the change. It never renames a branch in an existing repository.
+
+#### Recovery
+
+**Recovery point:** the saved value of `init.defaultBranch` in the global config file before the mistake — here, `main`. Save it first with `git config --global --get init.defaultBranch`.
+
+**The mistake:** setting the global default to the wrong name, for example `master` or a typo such as `mian`:
+
+```sh
+git config --global init.defaultBranch master
+```
+
+Every repository created from then on starts on `master` instead of `main`, while existing repositories are unaffected.
+
+**Recover:** remove the wrong value and set the saved one back:
+
+```sh
+git config --global --unset init.defaultBranch
+git config --global init.defaultBranch main
+```
+
+**Verify the recovery:**
+
+```sh
+git config --global --get init.defaultBranch
+# main
+git init another-fresh-repo
+# HEAD in another-fresh-repo points to main
+```
+
+**What this recovery cannot do:** it only fixes repositories created after the recovery. A repository created while the wrong value was set keeps its old branch name — unsetting and re-setting the global value does not rename it. Rename it inside that repository instead:
+
+```sh
+git branch -m master main
+```
+
+Try the whole exercise, including the mistake and the recovery, in temporary repositories and with a temporary global config file (set `GIT_CONFIG_GLOBAL` to a file inside a temp directory and `HOME` to a temp directory), so the real `~/.gitconfig` is never touched. Run the check from the project root with `python3 work/R11-T023/check.py`.
+
 
 ## Stashing
 

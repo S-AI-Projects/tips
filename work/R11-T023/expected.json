@@ -1,0 +1,10 @@
+{
+  "fresh_init_branch_with_main_set": "main",
+  "fresh_init_branch_after_mistake": "master",
+  "fresh_init_branch_after_recovery": "main",
+  "global_value_after_recovery": "main",
+  "repo_created_during_mistake_keeps_old_branch_until_renamed": "master",
+  "repo_created_during_mistake_branch_after_rename": "main",
+  "real_global_gitconfig_untouched": true,
+  "fixture_branches_and_files_unchanged": true
+}
