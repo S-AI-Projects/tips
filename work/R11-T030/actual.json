@@ -1,0 +1,44 @@
+{
+  "commits": {
+    "A": "edd31708328a409e54c6694e5abc0fa9f7e1d6e6",
+    "B": "e8e32ee1d49901d1735a9f7c46c54744439d3e3e",
+    "C": "ca544a4b0b908d6b3237deb886954351ad8aef8e"
+  },
+  "fetch_prune": {
+    "command": "git fetch -p",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "From file://<temporary>/remote\n - [deleted]         (none)     -> origin/topic\n"
+  },
+  "remote_prune": {
+    "command": "git remote prune origin",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "refs": {
+    "refs/remotes/origin/topic": "absent",
+    "refs/remotes/origin/main": "ca544a4b0b908d6b3237deb886954351ad8aef8e",
+    "refs/heads/topic": "e8e32ee1d49901d1735a9f7c46c54744439d3e3e",
+    "refs/heads/main": "ca544a4b0b908d6b3237deb886954351ad8aef8e",
+    "remote_refs": [
+      "refs/remotes/origin/main"
+    ]
+  },
+  "HEAD": "refs/heads/main",
+  "status_porcelain": "",
+  "files": {
+    "notes.txt": "alpha\n",
+    "todo.txt": "one\n",
+    "topic:notes.txt": "alpha\nbeta\n"
+  },
+  "assertions": {
+    "fetch_prune_exits_0": true,
+    "fetch_reports_deleted_origin_topic": true,
+    "stale_remote_tracking_ref_is_gone": true,
+    "origin_main_still_points_at_C": true,
+    "local_topic_branch_untouched_at_B": true,
+    "main_HEAD_index_worktree_untouched": true,
+    "remote_prune_is_equivalent_noop": true
+  }
+}
