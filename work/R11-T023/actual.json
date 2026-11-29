@@ -1,0 +1,33 @@
+{
+  "commit_ids": {
+    "A": "0a8b9b6e62685ff19f758ec576ae32cd3ddab2de",
+    "B": "569a6fb9ec0b7f0ae70495c457802cb7bacd69d1",
+    "C": "dde90cfceb283be5ebe17c138b148e31281a180b"
+  },
+  "temp_global_config_file": "file://<temporary>/global-gitconfig",
+  "temp_global_config_contents": "[init]\n\tdefaultBranch = main\n",
+  "global_value_after_set": "main",
+  "global_value_after_mistake": "master",
+  "get_after_unset_returncode": 1,
+  "global_value_after_recovery": "main",
+  "fresh_init_branch_with_main_set": "main",
+  "fresh_init_branch_after_mistake": "master",
+  "fresh_init_branch_after_recovery": "main",
+  "repo_created_during_mistake_head_before_rename": "master",
+  "repo_created_during_mistake_head_after_rename": "main",
+  "fixture_main": "dde90cfceb283be5ebe17c138b148e31281a180b",
+  "fixture_topic": "569a6fb9ec0b7f0ae70495c457802cb7bacd69d1",
+  "fixture_status_clean": true,
+  "real_global_gitconfig_existed_before": false,
+  "real_global_gitconfig_existed_after": false,
+  "real_global_gitconfig_untouched": true,
+  "assertions": {
+    "fresh_init_creates_main_when_set": true,
+    "fresh_init_creates_master_after_mistake": true,
+    "unset_removes_key": true,
+    "recovery_restores_main_for_fresh_inits": true,
+    "mistaken_repo_keeps_old_branch_until_renamed": true,
+    "fixture_branches_and_files_unchanged": true,
+    "real_global_gitconfig_untouched": true
+  }
+}

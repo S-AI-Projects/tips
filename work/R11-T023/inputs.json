@@ -1,0 +1,26 @@
+{
+  "author": {
+    "name": "Course Student",
+    "email": "student@example.invalid"
+  },
+  "history": {
+    "A": "main creates notes.txt containing alpha\\n",
+    "B": "topic appends beta\\n to notes.txt",
+    "C": "main creates todo.txt containing one\\n"
+  },
+  "current_branch": "main at commit C",
+  "operation": [
+    "git",
+    "config",
+    "--global",
+    "init.defaultBranch",
+    "main"
+  ],
+  "mistake": "Set the global default to the wrong name with `git config --global init.defaultBranch master`.",
+  "recovery": [
+    "git config --global --unset init.defaultBranch",
+    "git config --global init.defaultBranch main"
+  ],
+  "prediction": "With init.defaultBranch set to main, a fresh `git init` creates a repo whose HEAD is main. After the mistake, a fresh `git init` creates HEAD master instead. Unsetting and re-setting to main restores fresh inits to main, but a repo already created while the wrong value was set keeps its master branch until renamed with `git branch -m master main` inside that repo.",
+  "isolation": "All --global config in this check points at a temporary file (GIT_CONFIG_GLOBAL inside the temp dir, HOME set to a temp dir); the real ~/.gitconfig is snapshotted before and after and must be unchanged."
+}
