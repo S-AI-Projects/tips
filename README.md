@@ -717,6 +717,45 @@ git log --no-merges --stat --reverse master..
 ```sh
 git ls-files -t
 ```
+#### Before you run it
+
+Check each precondition first — the command only makes sense when all of them hold:
+
+- You are inside a Git repository (`git rev-parse --show-toplevel` prints a path; outside a repository the command fails).
+- You are on a branch (`git branch --show-current` prints a name), so the listing belongs to a known checkout.
+- The files you expect to see are tracked: committed, or at least staged with `git add` (the index is what `git ls-files` reads).
+- No extra setup or config is needed: `git ls-files` is a local, read-only index read — it needs no remote, no network, and it changes nothing.
+
+#### Minimal setup
+
+```sh
+git init -b main demo && cd demo
+git config --local user.name "Course Student"
+git config --local user.email "student@example.invalid"
+printf 'alpha\n' > notes.txt && git add notes.txt && git commit -m "A: add alpha"
+git switch -c topic
+printf 'beta\n' >> notes.txt && git add notes.txt && git commit -m "B: add beta"
+git switch main
+printf 'one\n' > todo.txt && git add todo.txt && git commit -m "C: add todo"
+```
+
+#### Run it
+
+```sh
+git ls-files -t
+```
+
+Expected output on `main` at commit C:
+
+```
+H notes.txt
+H todo.txt
+```
+
+#### Verify the result
+
+The letter before each file is its index status: `H` means cached — the file is tracked (committed, or staged and waiting to be committed). The listing is the index, not the working tree, so an untracked file never appears: create `scratch.txt` without adding it and the output is unchanged. A staged-but-uncommitted file still shows `H`: create `staged.txt`, run `git add staged.txt`, and `H staged.txt` appears even though no commit mentions it yet. The listing also follows the branch: switch to `topic` (created at commit B, before `todo.txt` existed) and only `H notes.txt` appears. To repeat this exercise, build the setup above; the check sets it up in a temporary repository. Run it from the project root with `python3 work/R11-T029/check.py`.
+
 
 ### Show all untracked files
 ```sh

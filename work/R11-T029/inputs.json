@@ -1,0 +1,20 @@
+{
+  "author": {
+    "name": "Course Student",
+    "email": "student@example.invalid"
+  },
+  "history": {
+    "A": "main creates notes.txt containing alpha\\n",
+    "B": "topic appends beta\\n to notes.txt",
+    "C": "main creates todo.txt containing one\\n"
+  },
+  "current_branch": "main at commit C",
+  "topic_branch": "topic at commit B",
+  "remote": "none needed: git ls-files reads the local index only",
+  "operation": [
+    "git",
+    "ls-files",
+    "-t"
+  ],
+  "prediction": "On main, `git ls-files -t` lists exactly `H notes.txt` and `H todo.txt` (H = cached/tracked). An untracked file does not appear, a staged-but-uncommitted file still appears as H, and on topic only `H notes.txt` appears because todo.txt was added on main after B."
+}

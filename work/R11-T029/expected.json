@@ -1,0 +1,7 @@
+{
+  "on_main_tracked_files_are_H_notes_and_H_todo": true,
+  "untracked_file_does_not_appear": true,
+  "staged_but_uncommitted_file_still_shows_H": true,
+  "on_topic_only_H_notes_appears": true,
+  "global_gitconfig_untouched": true
+}

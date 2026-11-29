@@ -1,0 +1,45 @@
+{
+  "commit_ids": {
+    "A": "0a8b9b6e62685ff19f758ec576ae32cd3ddab2de",
+    "B": "569a6fb9ec0b7f0ae70495c457802cb7bacd69d1",
+    "C": "dde90cfceb283be5ebe17c138b148e31281a180b"
+  },
+  "current_branch": "main at commit C",
+  "command": [
+    "git",
+    "ls-files",
+    "-t"
+  ],
+  "on_main": [
+    "H notes.txt",
+    "H todo.txt"
+  ],
+  "with_untracked_scratch_txt": [
+    "H notes.txt",
+    "H todo.txt"
+  ],
+  "with_staged_staged_txt": [
+    "H notes.txt",
+    "H staged.txt",
+    "H todo.txt"
+  ],
+  "on_topic": [
+    "H notes.txt"
+  ],
+  "restored_on_main": [
+    "H notes.txt",
+    "H staged.txt",
+    "H todo.txt"
+  ],
+  "global_gitconfig_digest_before": null,
+  "global_gitconfig_digest_after": null,
+  "global_gitconfig_untouched": true,
+  "answer": "On main, `git ls-files -t` lists `H notes.txt` and `H todo.txt`; untracked scratch.txt does not appear; staged-but-uncommitted staged.txt still shows `H`; on topic only `H notes.txt` appears.",
+  "assertions": {
+    "on_main_tracked_files_are_H_notes_and_H_todo": true,
+    "untracked_file_does_not_appear": true,
+    "staged_but_uncommitted_file_still_shows_H": true,
+    "on_topic_only_H_notes_appears": true,
+    "global_gitconfig_untouched": true
+  }
+}
