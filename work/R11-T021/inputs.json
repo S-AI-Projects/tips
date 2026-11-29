@@ -1,0 +1,20 @@
+{
+  "author": {
+    "name": "Course Student",
+    "email": "student@example.invalid"
+  },
+  "history": {
+    "A": "main creates notes.txt containing alpha\\n",
+    "B": "topic appends beta\\n to notes.txt",
+    "C": "main creates todo.txt containing one\\n"
+  },
+  "branch_at_B": "topic",
+  "current_branch": "main at commit C",
+  "operation": [
+    "git",
+    "cherry",
+    "-v",
+    "main"
+  ],
+  "prediction": "On topic, git cherry -v main lists commit B with a '+' sign, meaning its change is not in main. On main, the same command lists nothing. The command is read-only: HEAD, branches, index, and working tree are unchanged."
+}

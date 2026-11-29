@@ -1,0 +1,101 @@
+{
+  "commit_ids": {
+    "A": "0a8b9b6e62685ff19f758ec576ae32cd3ddab2de",
+    "B": "569a6fb9ec0b7f0ae70495c457802cb7bacd69d1",
+    "C": "dde90cfceb283be5ebe17c138b148e31281a180b"
+  },
+  "expected_cherry_line_on_topic": "+ 569a6fb9ec0b7f0ae70495c457802cb7bacd69d1 B: add beta",
+  "command": [
+    "git",
+    "cherry",
+    "-v",
+    "main"
+  ],
+  "on_topic": {
+    "branch": "topic",
+    "command_returncode": 0,
+    "command_stdout": "+ 569a6fb9ec0b7f0ae70495c457802cb7bacd69d1 B: add beta\n",
+    "command_stderr": ""
+  },
+  "on_main": {
+    "branch": "main",
+    "command_returncode": 0,
+    "command_stdout": "",
+    "command_stderr": ""
+  },
+  "explicit_head_from_main": {
+    "command": [
+      "git",
+      "cherry",
+      "-v",
+      "main",
+      "topic"
+    ],
+    "command_returncode": 0,
+    "command_stdout": "+ 569a6fb9ec0b7f0ae70495c457802cb7bacd69d1 B: add beta\n",
+    "command_stderr": ""
+  },
+  "snapshot_on_topic_before": {
+    "head": "569a6fb9ec0b7f0ae70495c457802cb7bacd69d1",
+    "head_ref": "refs/heads/topic",
+    "branch_refs": [
+      "refs/heads/main dde90cfceb283be5ebe17c138b148e31281a180b",
+      "refs/heads/topic 569a6fb9ec0b7f0ae70495c457802cb7bacd69d1"
+    ],
+    "index_tree": "f85b72cccab2aab0cfca333f78ab1ff302be5f7b",
+    "staged_files": [],
+    "unstaged_files": [],
+    "status": "",
+    "notes": "alpha\nbeta\n",
+    "todo": null
+  },
+  "snapshot_on_topic_after": {
+    "head": "569a6fb9ec0b7f0ae70495c457802cb7bacd69d1",
+    "head_ref": "refs/heads/topic",
+    "branch_refs": [
+      "refs/heads/main dde90cfceb283be5ebe17c138b148e31281a180b",
+      "refs/heads/topic 569a6fb9ec0b7f0ae70495c457802cb7bacd69d1"
+    ],
+    "index_tree": "f85b72cccab2aab0cfca333f78ab1ff302be5f7b",
+    "staged_files": [],
+    "unstaged_files": [],
+    "status": "",
+    "notes": "alpha\nbeta\n",
+    "todo": null
+  },
+  "snapshot_on_main_before": {
+    "head": "dde90cfceb283be5ebe17c138b148e31281a180b",
+    "head_ref": "refs/heads/main",
+    "branch_refs": [
+      "refs/heads/main dde90cfceb283be5ebe17c138b148e31281a180b",
+      "refs/heads/topic 569a6fb9ec0b7f0ae70495c457802cb7bacd69d1"
+    ],
+    "index_tree": "77a5d3e4ecc58b05a8062d4a97a03ff689c24731",
+    "staged_files": [],
+    "unstaged_files": [],
+    "status": "",
+    "notes": "alpha\n",
+    "todo": "one\n"
+  },
+  "snapshot_on_main_after": {
+    "head": "dde90cfceb283be5ebe17c138b148e31281a180b",
+    "head_ref": "refs/heads/main",
+    "branch_refs": [
+      "refs/heads/main dde90cfceb283be5ebe17c138b148e31281a180b",
+      "refs/heads/topic 569a6fb9ec0b7f0ae70495c457802cb7bacd69d1"
+    ],
+    "index_tree": "77a5d3e4ecc58b05a8062d4a97a03ff689c24731",
+    "staged_files": [],
+    "unstaged_files": [],
+    "status": "",
+    "notes": "alpha\n",
+    "todo": "one\n"
+  },
+  "assertions": {
+    "on_topic_cherry_lists_B_with_plus": true,
+    "on_main_cherry_lists_nothing": true,
+    "explicit_head_form_from_main_lists_B": true,
+    "cherry_is_read_only": true,
+    "branch_refs_unchanged": true
+  }
+}
