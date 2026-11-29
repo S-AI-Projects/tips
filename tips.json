@@ -465,7 +465,8 @@
     {
         "title": "Import from a bundle",
         "tip": "git clone repo.bundle <repo-dir> -b <branch-name>",
-        "category": "Basic Operations"
+        "category": "Basic Operations",
+        "description": "Setup (temporary repo, branch `main`, author Course Student <student@example.invalid>): commit A creates `notes.txt` with `alpha`; commit B appends `beta` to `notes.txt` (branch `topic` created at B); commit C adds `todo.txt` with `one` on `main`.\n\nCreate the bundle from `main`, including HEAD so the bundle records which branch a plain clone should check out:\n\n```sh\ngit bundle create repo.bundle HEAD main topic\n```\n\nThen clone it two ways, from the same bundle:\n\n```sh\ngit clone repo.bundle withb -b topic\ngit clone repo.bundle plain\n```\n\nExpected output — `git branch --show-current` and `git rev-parse HEAD` in each clone:\n\n| Clone | Checked-out branch | HEAD commit | `notes.txt` | `todo.txt` |\n|---|---|---|---|---|\n| `withb` (`-b topic`) | `topic` | B (the `beta` commit) | `alpha` + `beta` | absent |\n| `plain` (no `-b`) | `main` | C (the `todo` commit) | `alpha` | `one` |\n\nOne observable difference: the two clones land on different branches and different HEAD commits — `topic` at B vs `main` at C — even though they were cloned from the same bundle. Everything else is the same: both clones fetch the same refs (`origin/main` at C, `origin/topic` at B) and hold the same objects (commits A, B, and C; `git rev-list --count --all` is 3 in both), and both working trees are clean.\n\nNote: the bundle must record HEAD. `git bundle create repo.bundle main topic` (without `HEAD`) leaves the bundle with no HEAD, and a plain clone then warns `remote HEAD refers to nonexistent ref, unable to checkout` and checks out nothing. Including `HEAD` in the bundle creation command is what makes the plain clone check out `main`."
     },
     {
         "title": "Get the name of current branch.",
